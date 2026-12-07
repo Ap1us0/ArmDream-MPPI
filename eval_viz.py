@@ -66,6 +66,7 @@ def record_dream_gif(
     seed: int = 7,
     horizon_override: int | None = None,
     disturb_at: int | None = None,
+    fps: int = 6,
 ) -> dict[str, float]:
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     data = torch.load(ckpt_path, map_location=device, weights_only=False)
@@ -136,8 +137,8 @@ def record_dream_gif(
 
     env.close()
     out_gif.parent.mkdir(parents=True, exist_ok=True)
-    imageio.mimsave(out_gif, frames, fps=10, loop=0)
-    print(f"Saved Real-vs-Dream GIF -> {out_gif} | Return={total_ret:.1f} | Success={succ}")
+    imageio.mimsave(out_gif, frames, fps=fps, loop=0)
+    print(f"Saved Real-vs-Dream GIF -> {out_gif} | Return={total_ret:.1f} | Success={succ} | FPS={fps}")
     return {"return": total_ret, "success": succ}
 
 
@@ -149,6 +150,7 @@ if __name__ == "__main__":
     p.add_argument("--task", type=str, default="push_t")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--horizon", type=int, default=0)
+    p.add_argument("--fps", type=int, default=6)
     p.add_argument("--gif-out", type=str, default="assets/dream_demo.gif")
     p.add_argument("--disturb-at", type=int, default=-1)
     args = p.parse_args()
@@ -163,4 +165,5 @@ if __name__ == "__main__":
             seed=args.seed,
             horizon_override=(args.horizon if args.horizon > 0 else None),
             disturb_at=(args.disturb_at if args.disturb_at >= 0 else None),
+            fps=args.fps,
         )
