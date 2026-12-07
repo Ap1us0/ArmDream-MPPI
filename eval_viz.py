@@ -62,18 +62,23 @@ def record_dream_gif(
     ckpt_path: Path,
     task: str,
     out_gif: Path,
-    max_steps: int = 100,
+    max_steps: int = 120,
     seed: int = 7,
+    horizon_override: int | None = None,
     disturb_at: int | None = None,
 ) -> dict[str, float]:
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     data = torch.load(ckpt_path, map_location=device, weights_only=False)
     wm_cfg = WorldModelConfig(**data["wm_cfg"])
-    mppi_cfg = MPPIConfig(**data.get("mppi_cfg", {}))
+    mppi_dict = dict(data.get("mppi_cfg", {}))
+    if horizon_override is not None:
+        mppi_dict["horizon"] = horizon_override
+    mppi_cfg = MPPIConfig(**mppi_dict)
     model = WorldModel(wm_cfg).to(device)
     model.load_state_dict(data["model_state_dict"], strict=True)
     model.eval()
     planner = MPPIPlanner(mppi_cfg, action_dim=wm_cfg.action_dim, device=device)
+    gen = torch.Generator(device=device).manual_seed(seed + 9999)
 
     frame_stack = max(1, wm_cfg.image_channels // 3)
     obs_cam = getattr(wm_cfg, "camera_name", "iso_cam")
@@ -105,7 +110,7 @@ def record_dream_gif(
             st_t = torch.from_numpy(obs["state"]).unsqueeze(0).to(device)
             z = model.encode(obs_state=st_t, task=task_t)
 
-        act_t, diag = planner.plan(model, z, task=task_t, eval_mode=True, return_diagnostics=True)
+        act_t, diag = planner.plan(model, z, task=task_t, eval_mode=True, return_diagnostics=True, generator=gen)
         obs, r, done, info = env.step(act_t.squeeze(0).cpu().numpy())
         total_ret += r
         if info["success"] > 0.5:
@@ -142,6 +147,8 @@ if __name__ == "__main__":
     p.add_argument("--plot-out", type=str, default="assets/comparison.png")
     p.add_argument("--ckpt", type=str, default="")
     p.add_argument("--task", type=str, default="push_t")
+    p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--horizon", type=int, default=0)
     p.add_argument("--gif-out", type=str, default="assets/dream_demo.gif")
     p.add_argument("--disturb-at", type=int, default=-1)
     args = p.parse_args()
@@ -153,5 +160,7 @@ if __name__ == "__main__":
             Path(args.ckpt),
             args.task,
             Path(args.gif_out),
+            seed=args.seed,
+            horizon_override=(args.horizon if args.horizon > 0 else None),
             disturb_at=(args.disturb_at if args.disturb_at >= 0 else None),
         )
