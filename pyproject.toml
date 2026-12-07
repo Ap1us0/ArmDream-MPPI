@@ -1,0 +1,23 @@
+[project]
+name = "armdream-mppi"
+version = "0.1.0"
+description = "Dual-GPU Asynchronous Native PyTorch Latent World Model (TD-MPC2 + MPPI + Stop-Grad Visual Dream Decoder) for Franka Panda Non-Prehensile Manipulation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=3.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "pillow>=10.0.0",
+    "imageio>=2.34.0",
+    "imageio-ffmpeg>=0.5.1",
+    "matplotlib>=3.9.0",
+    "pyyaml>=6.0.1",
+    "tqdm>=4.66.0",
+    "gradio>=5.0.0",
+    "psutil>=6.0.0",
+    "robot-descriptions>=1.14.0",
+]
+
+[tool.uv]
+index-url = "https://pypi.org/simple"

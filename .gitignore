@@ -1,0 +1,32 @@
+# Local environments & caches
+.venv/
+.python/
+.tools/
+.uv_cache/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Training runs & checkpoints (large binaries)
+runs/
+checkpoints/
+*.pt
+*.pth
+*.mp4
+
+# Third-party Franka Panda Menagerie meshes (fetch via scripts/fetch_panda_assets.py)
+envs/assets/franka_emika_panda/
+
+# Keep only README showcase assets in git (avoid bloating repo with draft GIFs)
+*.gif
+assets/*
+!assets/v3_studio_dream_frame.png
+!assets/env_previews.png
+!assets/final_push_t_dream.gif
+!assets/final_obstacle_push_dream.gif
+!assets/v2_learning_curves.png
+!assets/v2_benchmark_summary.png
+
+.DS_Store
+Thumbs.db
