@@ -43,7 +43,7 @@
 
 ### 真实 vs 脑内推演实时动图（`final_push_t` 与 `final_obstacle_push`）
 
-| Push-T 3D（含中途外力推搡扰动） | Obstacle-Push（绕过中央障碍柱） |
+| Push-T 3D（MPPI H=5 实时脑内推演） | Obstacle-Push（绕过中央障碍柱） |
 | :---: | :---: |
 | ![Push-T 推演动图](assets/final_push_t_dream.gif) | ![Obstacle-Push 推演动图](assets/final_obstacle_push_dream.gif) |
 

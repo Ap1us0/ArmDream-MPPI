@@ -45,7 +45,7 @@ Built with `mujoco.MjSpec` over the official Google DeepMind `mujoco_menagerie` 
 
 ### Real-vs-Dream Rollouts (`final_push_t` & `final_obstacle_push`)
 
-| Push-T 3D (with mid-episode impulse disturbance) | Obstacle-Push (around central pillar) |
+| Push-T 3D (MPPI H=5 Live Dream Rollout) | Obstacle-Push (around central pillar) |
 | :---: | :---: |
 | ![Push-T Dream](assets/final_push_t_dream.gif) | ![Obstacle-Push Dream](assets/final_obstacle_push_dream.gif) |
 
